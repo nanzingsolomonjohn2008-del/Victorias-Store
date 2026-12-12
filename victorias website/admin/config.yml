@@ -1,0 +1,39 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "victorias website/uploads"
+public_folder: "uploads"
+
+collections:
+  - name: products
+    label: Products
+    files:
+      - name: product_list
+        label: Store Products
+        file: victorias website/content/products.json
+        fields:
+          - label: Products
+            name: items
+            widget: list
+            summary: "{{fields.name}} - {{fields.category}}"
+            fields:
+              - label: Name
+                name: name
+                widget: string
+              - label: Category
+                name: category
+                widget: select
+                options:
+                  - Electrics
+                  - Phones / Laptops
+                  - Cloths
+                  - Cosmetics / Deodorants
+              - label: Price (Naira)
+                name: price
+                widget: number
+                value_type: float
+                min: 0
+              - label: Product Image
+                name: image
+                widget: image
