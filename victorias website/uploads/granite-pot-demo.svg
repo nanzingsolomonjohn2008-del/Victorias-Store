@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a granite-coated cooking pot</title>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f8f5ec"/>
+      <stop offset="1" stop-color="#e7dfcc"/>
+    </linearGradient>
+    <linearGradient id="granite" x2="1">
+      <stop stop-color="#292d30"/>
+      <stop offset=".45" stop-color="#555b5e"/>
+      <stop offset="1" stop-color="#25282a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#background)"/>
+  <ellipse cx="320" cy="386" rx="169" ry="23" fill="#b9ad91" opacity=".45"/>
+  <path d="M185 215h270l-22 150a25 25 0 0 1-25 22H232a25 25 0 0 1-25-22z" fill="url(#granite)" stroke="#1b1d1f" stroke-width="8"/>
+  <ellipse cx="320" cy="215" rx="144" ry="23" fill="#373c3f" stroke="#1b1d1f" stroke-width="8"/>
+  <path d="M185 250h-42a23 23 0 0 0 0 46h37M455 250h42a23 23 0 0 1 0 46h-37" fill="none" stroke="#272b2e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M267 190c0-14 11-23 27-23s27 9 27 23" fill="#b38b3b" stroke="#765c28" stroke-width="6"/>
+  <ellipse cx="294" cy="190" rx="105" ry="18" fill="#d4d8da" stroke="#737b80" stroke-width="6"/>
+  <circle cx="238" cy="274" r="5" fill="#d1bb7d"/>
+  <circle cx="274" cy="319" r="5" fill="#d1bb7d"/>
+  <circle cx="355" cy="288" r="5" fill="#d1bb7d"/>
+  <circle cx="397" cy="337" r="5" fill="#d1bb7d"/>
+  <text x="320" y="431" text-anchor="middle" fill="#6b5b39" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">DEMO ILLUSTRATION</text>
+</svg>

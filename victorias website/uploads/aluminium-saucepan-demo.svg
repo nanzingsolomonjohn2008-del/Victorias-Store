@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Illustration of an aluminium saucepan set</title>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f8f5ec"/>
+      <stop offset="1" stop-color="#e7dfcc"/>
+    </linearGradient>
+    <linearGradient id="aluminium" x2="1">
+      <stop stop-color="#929ca1"/>
+      <stop offset=".32" stop-color="#f0f3f4"/>
+      <stop offset=".68" stop-color="#b2bbc0"/>
+      <stop offset="1" stop-color="#7f898f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#background)"/>
+  <ellipse cx="320" cy="388" rx="179" ry="22" fill="#b9ad91" opacity=".45"/>
+  <path d="M164 265h198l-15 99a20 20 0 0 1-20 18H199a20 20 0 0 1-20-18z" fill="url(#aluminium)" stroke="#657078" stroke-width="7"/>
+  <ellipse cx="263" cy="265" rx="107" ry="20" fill="#e1e5e7" stroke="#657078" stroke-width="7"/>
+  <path d="M361 270h84a17 17 0 0 1 0 34h-89" fill="none" stroke="#626c72" stroke-width="12" stroke-linecap="round"/>
+  <path d="M278 234c0-12 10-20 23-20s23 8 23 20" fill="#818b90" stroke="#5d666b" stroke-width="5"/>
+  <ellipse cx="301" cy="234" rx="83" ry="15" fill="#f2f4f5" stroke="#899398" stroke-width="5"/>
+  <path d="M377 212h106l-10 65a16 16 0 0 1-16 14h-54a16 16 0 0 1-16-14z" fill="url(#aluminium)" stroke="#657078" stroke-width="6"/>
+  <ellipse cx="430" cy="212" rx="58" ry="14" fill="#e1e5e7" stroke="#657078" stroke-width="6"/>
+  <path d="M484 217h52a13 13 0 0 1 0 26h-56" fill="none" stroke="#626c72" stroke-width="10" stroke-linecap="round"/>
+  <text x="320" y="431" text-anchor="middle" fill="#6b5b39" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">DEMO ILLUSTRATION</text>
+</svg>

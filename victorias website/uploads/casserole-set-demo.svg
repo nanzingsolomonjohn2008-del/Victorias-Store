@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a stainless steel casserole set</title>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f8f5ec"/>
+      <stop offset="1" stop-color="#e7dfcc"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="1">
+      <stop stop-color="#808a90"/>
+      <stop offset=".35" stop-color="#f2f4f5"/>
+      <stop offset=".7" stop-color="#aeb7bc"/>
+      <stop offset="1" stop-color="#747e84"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#background)"/>
+  <ellipse cx="320" cy="388" rx="180" ry="22" fill="#b9ad91" opacity=".45"/>
+  <path d="M153 244h207l-17 115a22 22 0 0 1-22 19H192a22 22 0 0 1-22-19z" fill="url(#steel)" stroke="#626c72" stroke-width="7"/>
+  <ellipse cx="256" cy="244" rx="112" ry="20" fill="#dce1e3" stroke="#626c72" stroke-width="7"/>
+  <path d="M360 249h91a18 18 0 0 1 0 36h-96" fill="none" stroke="#626c72" stroke-width="13" stroke-linecap="round"/>
+  <path d="M278 212c0-12 10-20 23-20s23 8 23 20" fill="#7d878c" stroke="#59636a" stroke-width="5"/>
+  <ellipse cx="301" cy="212" rx="86" ry="15" fill="#f1f3f4" stroke="#899398" stroke-width="5"/>
+  <path d="M342 285h151l-13 82a18 18 0 0 1-18 15h-89a18 18 0 0 1-18-15z" fill="url(#steel)" stroke="#626c72" stroke-width="6"/>
+  <ellipse cx="417" cy="285" rx="82" ry="16" fill="#dce1e3" stroke="#626c72" stroke-width="6"/>
+  <path d="M494 289h43a14 14 0 0 1 0 28h-49" fill="none" stroke="#626c72" stroke-width="10" stroke-linecap="round"/>
+  <text x="320" y="431" text-anchor="middle" fill="#6b5b39" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">DEMO ILLUSTRATION</text>
+</svg>

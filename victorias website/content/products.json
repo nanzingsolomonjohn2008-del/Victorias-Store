@@ -17,6 +17,36 @@
       "category": "Pots",
       "price": 22000,
       "image": "uploads/aluminium-pot-demo.svg"
+    },
+    {
+      "name": "TEST - Large Aluminium Stock Pot",
+      "category": "Pots",
+      "price": 19000,
+      "image": "uploads/stock-pot-demo.svg"
+    },
+    {
+      "name": "TEST - 3-Piece Stainless Steel Saucepan Set",
+      "category": "Pots",
+      "price": 32000,
+      "image": "uploads/saucepan-set-demo.svg"
+    },
+    {
+      "name": "TEST - Granite-Coated Cooking Pot",
+      "category": "Pots",
+      "price": 45000,
+      "image": "uploads/granite-pot-demo.svg"
+    },
+    {
+      "name": "TEST - Stainless Steel Casserole Set",
+      "category": "Pots",
+      "price": 58000,
+      "image": "uploads/casserole-set-demo.svg"
+    },
+    {
+      "name": "TEST - Aluminium Saucepan Set",
+      "category": "Pots",
+      "price": 27000,
+      "image": "uploads/aluminium-saucepan-demo.svg"
     }
   ]
 }
