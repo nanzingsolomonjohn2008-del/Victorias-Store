@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a stainless steel cooking pot</title>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#f8f5ec"/>
+      <stop offset="1" stop-color="#e7dfcc"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="1">
+      <stop stop-color="#7c858b"/>
+      <stop offset=".25" stop-color="#f8fafb"/>
+      <stop offset=".55" stop-color="#aeb7bc"/>
+      <stop offset=".82" stop-color="#f1f3f4"/>
+      <stop offset="1" stop-color="#737d83"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#background)"/>
+  <ellipse cx="320" cy="386" rx="172" ry="24" fill="#b9ad91" opacity=".45"/>
+  <path d="M170 201h300l-25 150a28 28 0 0 1-28 23H223a28 28 0 0 1-28-23z" fill="url(#steel)" stroke="#626c72" stroke-width="8"/>
+  <path d="M191 215h258" stroke="#fff" stroke-width="8" opacity=".65"/>
+  <path d="M170 238h-40a25 25 0 0 0 0 50h34M470 238h40a25 25 0 0 1 0 50h-34" fill="none" stroke="#59636a" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="320" cy="201" rx="157" ry="24" fill="#d9dfe2" stroke="#626c72" stroke-width="8"/>
+  <ellipse cx="320" cy="197" rx="118" ry="13" fill="#f7f8f8" stroke="#a3adb2" stroke-width="5"/>
+  <path d="M291 177c0-16 13-27 29-27s29 11 29 27" fill="#899399" stroke="#59636a" stroke-width="7"/>
+  <ellipse cx="320" cy="176" rx="38" ry="10" fill="#737d83"/>
+  <text x="320" y="431" text-anchor="middle" fill="#6b5b39" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">DEMO ILLUSTRATION</text>
+</svg>

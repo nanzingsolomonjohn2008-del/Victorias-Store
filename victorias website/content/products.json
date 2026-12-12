@@ -1,3 +1,22 @@
 {
-  "items": []
+  "items": [
+    {
+      "name": "TEST - Stainless Steel 5-Piece Pot Set",
+      "category": "Pots",
+      "price": 35000,
+      "image": "uploads/stainless-pot-demo.svg"
+    },
+    {
+      "name": "TEST - Non-Stick 7-Piece Cookware Set",
+      "category": "Pots",
+      "price": 48000,
+      "image": "uploads/nonstick-pot-demo.svg"
+    },
+    {
+      "name": "TEST - Aluminium Cooking Pot Set",
+      "category": "Pots",
+      "price": 22000,
+      "image": "uploads/aluminium-pot-demo.svg"
+    }
+  ]
 }
