@@ -19,3 +19,7 @@ your Netlify site settings, Decap CMS needs a separate GitHub OAuth gateway befo
 sign in.
 
 Product data is stored in `victorias website/content/products.json`.
+
+To add a category, create or edit a product in the CMS and type the category name in its
+**Category** field. The store automatically adds a filter for each category used by a product.
+Reuse the same spelling for products that belong in the same category.

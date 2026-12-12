@@ -23,12 +23,9 @@ collections:
                 widget: string
               - label: Category
                 name: category
-                widget: select
-                options:
-                  - Electrics
-                  - Phones / Laptops
-                  - Cloths
-                  - Cosmetics / Deodorants
+                widget: string
+                hint: Use an existing category or type a new one.
+                required: true
               - label: Price (Naira)
                 name: price
                 widget: number

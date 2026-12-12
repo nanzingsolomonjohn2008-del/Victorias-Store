@@ -104,27 +104,7 @@
 
   <!-- CATEGORY FILTER PILLS -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
-    <div id="categoryBar" class="flex flex-wrap items-center justify-center gap-3 pb-2">
-      <button data-category="All Products" class="category-btn gold-btn-active px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition">
-        All Products
-      </button>
-      <button data-category="Electrics" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
-        <i data-lucide="zap" class="w-4 h-4 text-[#D4AF37]"></i>
-        Electrics
-      </button>
-      <button data-category="Phones / Laptops" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
-        <i data-lucide="smartphone" class="w-4 h-4 text-[#D4AF37]"></i>
-        Phones / Laptops
-      </button>
-      <button data-category="Cloths" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
-        <i data-lucide="shirt" class="w-4 h-4 text-[#D4AF37]"></i>
-        Cloths
-      </button>
-      <button data-category="Cosmetics / Deodorants" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
-        <i data-lucide="sparkles" class="w-4 h-4 text-[#D4AF37]"></i>
-        Cosmetics / Deodorants
-      </button>
-    </div>
+    <div id="categoryBar" class="flex flex-wrap items-center justify-center gap-3 pb-2"></div>
   </section>
 
   <!-- PRODUCT GRID -->
@@ -301,28 +281,98 @@
       lucide.createIcons();
     }
 
-    // Category button handling
-    document.querySelectorAll('.category-btn').forEach((button) => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('.category-btn').forEach((categoryButton) => {
-          categoryButton.classList.remove('gold-btn-active');
-          categoryButton.classList.add(
-            'bg-[#111111]',
-            'border-zinc-800',
-            'text-zinc-200',
-          );
-        });
+    function renderCategories() {
+      const categoryBar = document.getElementById('categoryBar');
+      const preferredOrder = [
+        'Electrics',
+        'Phones / Laptops',
+        'Cloths',
+        'Cosmetics / Deodorants',
+      ];
+      const categoryIcons = {
+        Electrics: 'zap',
+        'Phones / Laptops': 'smartphone',
+        Cloths: 'shirt',
+        'Cosmetics / Deodorants': 'sparkles',
+      };
+      const categories = [
+        ...new Set(
+          products
+            .map((product) => product.category.trim())
+            .filter((category) => category && category !== 'All Products'),
+        ),
+      ];
 
-        button.classList.add('gold-btn-active');
-        button.classList.remove(
+      categories.sort((first, second) => {
+        const firstOrder = preferredOrder.indexOf(first);
+        const secondOrder = preferredOrder.indexOf(second);
+
+        if (firstOrder !== -1 || secondOrder !== -1) {
+          return (
+            (firstOrder === -1 ? Infinity : firstOrder) -
+            (secondOrder === -1 ? Infinity : secondOrder)
+          );
+        }
+
+        return first.localeCompare(second);
+      });
+
+      if (activeCategory !== 'All Products' && !categories.includes(activeCategory)) {
+        activeCategory = 'All Products';
+      }
+
+      categoryBar.replaceChildren();
+
+      ['All Products', ...categories].forEach((category) => {
+        const button = document.createElement('button');
+        const isActive = category === activeCategory;
+        const iconName = categoryIcons[category];
+
+        button.type = 'button';
+        button.dataset.category = category;
+        button.className = isActive
+          ? 'category-btn gold-btn-active px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition'
+          : 'category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition';
+
+        if (iconName) {
+          const icon = document.createElement('i');
+          icon.dataset.lucide = iconName;
+          icon.className = 'w-4 h-4 text-[#D4AF37]';
+          button.append(icon);
+        }
+
+        button.append(document.createTextNode(category));
+        categoryBar.append(button);
+      });
+
+      lucide.createIcons();
+    }
+
+    document.getElementById('categoryBar').addEventListener('click', (event) => {
+      const button = event.target.closest('.category-btn');
+
+      if (!button) {
+        return;
+      }
+
+      document.querySelectorAll('.category-btn').forEach((categoryButton) => {
+        categoryButton.classList.remove('gold-btn-active');
+        categoryButton.classList.add(
           'bg-[#111111]',
           'border-zinc-800',
           'text-zinc-200',
         );
-
-        activeCategory = button.getAttribute('data-category');
-        renderProducts();
       });
+
+      button.classList.add('gold-btn-active');
+      button.classList.remove(
+        'bg-[#111111]',
+        'border-zinc-800',
+        'text-zinc-200',
+      );
+
+      activeCategory = button.dataset.category;
+      renderProducts();
     });
 
     // Search handling
@@ -445,6 +495,7 @@
         products = (cmsData.items || []).map((product, index) => ({
           ...product,
           id: index + 1,
+          category: String(product.category || '').trim(),
           price: Number(product.price) || 0,
           image: product.image || 'image_85f1e7d8 (1).png',
         }));
@@ -452,6 +503,7 @@
         console.error(error);
       }
 
+      renderCategories();
       renderProducts();
     }
 
