@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victorias Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      background-color: #070707;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+    .brand-font {
+      font-family: 'Cinzel', serif;
+    }
+    .gold-text {
+      color: #D4AF37;
+    }
+    .gold-border {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .gold-btn-active {
+      background: linear-gradient(135deg, #B8860B 0%, #9A7209 100%);
+      color: #ffffff;
+      border: 1px solid #D4AF37;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#D4AF37] selection:text-black">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="border-b border-zinc-900 bg-[#070707]/95 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <!-- Monogram SL SVG -->
+        <div class="w-12 h-12 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+            <text x="4" y="45" fill="#D4AF37" font-family="Cinzel, serif" font-size="40" font-weight="700">V</text>
+            <text x="24" y="52" fill="#E5C158" font-family="Cinzel, serif" font-size="38" font-weight="500">S</text>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="brand-font text-lg sm:text-2xl tracking-[0.12em] gold-text leading-none">VICTORIAS</span>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="h-[1px] w-5 bg-[#D4AF37]/60"></span>
+            <span class="text-[10px] sm:text-xs tracking-[0.35em] gold-text uppercase">STORE</span>
+            <span class="h-[1px] w-5 bg-[#D4AF37]/60"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-6">
+        <div class="relative w-full">
+          <input 
+            id="searchInput"
+            type="text" 
+            placeholder="Search for luxury products..." 
+            class="w-full bg-[#121212] text-sm text-zinc-200 placeholder-zinc-500 rounded-full py-3 pl-6 pr-12 border border-zinc-800 focus:outline-none focus:border-[#D4AF37] transition"
+          />
+          <button class="absolute right-4 top-1/2 -translate-y-1/2 text-[#D4AF37] hover:opacity-80">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart -->
+      <div class="flex items-center gap-5 sm:gap-7 shrink-0">
+        <button onclick="toggleCartModal()" class="relative flex flex-col items-center gap-1 text-xs text-zinc-300 hover:text-[#D4AF37] transition">
+          <div class="relative">
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-[#D4AF37]"></i>
+            <span id="cartCount" class="absolute -top-2 -right-2.5 bg-[#D4AF37] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              0
+            </span>
+          </div>
+          <span>Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <input 
+          id="mobileSearchInput"
+          type="text" 
+          placeholder="Search for luxury products..." 
+          class="w-full bg-[#121212] text-sm text-zinc-200 placeholder-zinc-500 rounded-full py-2.5 pl-5 pr-11 border border-zinc-800 focus:outline-none focus:border-[#D4AF37]"
+        />
+        <i data-lucide="search" class="w-4 h-4 text-[#D4AF37] absolute right-4 top-1/2 -translate-y-1/2"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY FILTER PILLS -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+    <div id="categoryBar" class="flex flex-wrap items-center justify-center gap-3 pb-2">
+      <button data-category="All Products" class="category-btn gold-btn-active px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition">
+        All Products
+      </button>
+      <button data-category="Electrics" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
+        <i data-lucide="zap" class="w-4 h-4 text-[#D4AF37]"></i>
+        Electrics
+      </button>
+      <button data-category="Phones / Laptops" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
+        <i data-lucide="smartphone" class="w-4 h-4 text-[#D4AF37]"></i>
+        Phones / Laptops
+      </button>
+      <button data-category="Cloths" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
+        <i data-lucide="shirt" class="w-4 h-4 text-[#D4AF37]"></i>
+        Cloths
+      </button>
+      <button data-category="Cosmetics / Deodorants" class="category-btn flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#111111] border border-zinc-800 text-zinc-200 hover:border-[#D4AF37]/60 whitespace-nowrap transition">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#D4AF37]"></i>
+        Cosmetics / Deodorants
+      </button>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div id="productGrid" class="grid grid-cols-2 gap-4 sm:gap-7 lg:grid-cols-4">
+      <!-- Products are injected dynamically here from CMS data -->
+    </div>
+  </main>
+
+  <!-- SIMPLE CART MODAL -->
+  <div id="cartModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-[#121212] border border-zinc-800 rounded-2xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+        <h3 class="text-lg font-semibold gold-text">Your Luxury Cart</h3>
+        <button onclick="toggleCartModal()" class="text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="cartItems" class="py-4 space-y-3 max-h-64 overflow-y-auto text-sm text-zinc-300">
+        <p class="text-zinc-500 text-center py-6">Your cart is currently empty.</p>
+      </div>
+      <div class="border-t border-zinc-800 pt-4 flex items-center justify-between">
+        <span class="text-zinc-400">Total:</span>
+        <span id="cartTotal" class="text-lg font-semibold text-white">₦0.00</span>
+      </div>
+      <button onclick="checkoutWhatsApp()" class="mt-5 w-full py-3 rounded-lg bg-[#D4AF37] text-black font-semibold hover:bg-[#e0bc46] transition">
+        Complete Order on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <footer class="border-t border-zinc-900 bg-[#070707]">
+    <div class="mx-auto max-w-7xl px-4 pt-8 text-center sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold text-[#D4AF37] sm:text-2xl">
+        Orders are completed via WhatsApp
+      </h2>
+    </div>
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      <div id="about">
+        <h2 class="brand-font text-lg tracking-[0.18em] gold-text">VICTORIAS STORE</h2>
+        <p class="mt-2 text-sm text-zinc-400">
+          Your destination for luxury electronics, fashion, and cosmetics.
+        </p>
+      </div>
+      <div>
+        <h3 class="mt-4 text-sm font-semibold uppercase tracking-wider text-white">Location</h3>
+        <a
+          href="https://maps.google.com/?q=Rayfield%2C+Plateau+State"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-block text-sm text-zinc-400 transition hover:text-[#D4AF37]"
+        >
+          Rayfield, Plateau State
+        </a>
+      </div>
+      <nav class="flex flex-wrap items-start gap-3 lg:justify-end" aria-label="Footer navigation">
+        <a
+          href="about.html#about"
+          class="rounded-full border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+        >
+          About
+        </a>
+        <a
+          href="about.html#services"
+          class="rounded-full border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+        >
+          Our Services
+        </a>
+      </nav>
+    </div>
+    <div class="border-t border-zinc-900">
+      <div class="mx-auto flex max-w-7xl justify-end px-4 py-4 text-xs text-zinc-500 sm:px-6 lg:px-8">
+        <p>
+          Website developer (not store contact):
+          <a href="tel:09070717108" class="transition hover:text-[#D4AF37]">09070717108</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CMS DATA SOURCE
+    // When you connect Sanity or Decap CMS, replace this array with a fetch()
+    // call to your CMS API endpoint or JSON file.
+    // =========================================================================
+    let products = [
+      {
+        id: 1,
+        name: 'Samsung 65" QLED 4K TV',
+        category: 'Electrics',
+        price: 1299.99,
+        image: 'image_85f1e7d8 (1).png'
+      },
+      {
+        id: 2,
+        name: 'JBL PartyBox 710 Speaker',
+        category: 'Electrics',
+        price: 599.99,
+        image: 'https://unsplash.com'
+      },
+      {
+        id: 3,
+        name: 'PlayStation 5 Console',
+        category: 'Electrics',
+        price: 499.99,
+        image: 'https://unsplash.com'
+      },
+      {
+        id: 4,
+        name: 'iPhone 15 Pro Max',
+        category: 'Phones / Laptops',
+        price: 1199.99,
+        image: 'https://unsplash.com'
+      },
+      {
+        id: 5,
+        name: 'MacBook Air M2',
+        category: 'Phones / Laptops',
+        price: 1099.99,
+        image: 'https://unsplash.com'
+      },
+      {
+        id: 6,
+        name: 'Samsung Galaxy S24 Ultra',
+        category: 'Phones / Laptops',
+        price: 1049.99,
+        image: 'https://unsplash.com'
+      }
+    ];
+
+    let activeCategory = 'All Products';
+    let searchQuery = '';
+    let cart = [];
+
+    // Format prices as Nigerian Naira.
+    function formatPrice(amount) {
+      return new Intl.NumberFormat('en-NG', {
+        style: 'currency',
+        currency: 'NGN'
+      }).format(amount);
+    }
+
+    // Render product cards
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = products.filter((product) => {
+        const matchesCategory =
+          activeCategory === 'All Products' ||
+          product.category === activeCategory;
+        const matchesSearch = product.name
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase());
+
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 text-zinc-500">
+            No luxury products found matching your selection.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (product) => `
+            <article class="overflow-hidden rounded-2xl border border-zinc-800 bg-[#111111]">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                class="h-32 w-full object-cover sm:h-48 lg:h-56"
+              />
+              <div class="p-3 sm:p-5">
+                <p class="mb-2 text-xs uppercase tracking-wide text-[#D4AF37] sm:tracking-[0.2em]">
+                  ${product.category}
+                </p>
+                <h2 class="text-base font-semibold text-white sm:text-lg">${product.name}</h2>
+                <div class="mt-3 sm:mt-5">
+                  <span class="text-base font-semibold gold-text sm:text-lg">
+                    ${formatPrice(product.price)}
+                  </span>
+                  <div class="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
+                    <button
+                      onclick="addToCart(${product.id})"
+                      class="rounded-lg bg-[#D4AF37] px-1 py-2 text-[10px] font-semibold text-black transition hover:bg-[#e0bc46] sm:px-3 sm:py-2.5 sm:text-sm"
+                    >
+                      Add to Cart
+                    </button>
+                    <button
+                      onclick="addToCartAndOpenCart(${product.id})"
+                      class="rounded-lg border border-[#D4AF37] px-1 py-2 text-[10px] font-semibold text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-black sm:px-3 sm:py-2.5 sm:text-sm"
+                    >
+                      Order
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `,
+        )
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // Category button handling
+    document.querySelectorAll('.category-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.category-btn').forEach((categoryButton) => {
+          categoryButton.classList.remove('gold-btn-active');
+          categoryButton.classList.add(
+            'bg-[#111111]',
+            'border-zinc-800',
+            'text-zinc-200',
+          );
+        });
+
+        button.classList.add('gold-btn-active');
+        button.classList.remove(
+          'bg-[#111111]',
+          'border-zinc-800',
+          'text-zinc-200',
+        );
+
+        activeCategory = button.getAttribute('data-category');
+        renderProducts();
+      });
+    });
+
+    // Search handling
+    ['searchInput', 'mobileSearchInput'].forEach((id) => {
+      const input = document.getElementById(id);
+
+      if (input) {
+        input.addEventListener('input', (event) => {
+          searchQuery = event.target.value;
+          renderProducts();
+        });
+      }
+    });
+
+    // Cart logic
+    function addToCart(id) {
+      const item = products.find((product) => product.id === id);
+
+      if (item) {
+        cart.push(item);
+        updateCartUI();
+      }
+    }
+
+    function addToCartAndOpenCart(id) {
+      addToCart(id);
+
+      const modal = document.getElementById('cartModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+
+      const cartItemsElement = document.getElementById('cartItems');
+      const cartTotalElement = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        cartItemsElement.innerHTML = `
+          <p class="text-zinc-500 text-center py-6">
+            Your cart is currently empty.
+          </p>
+        `;
+        cartTotalElement.innerText = formatPrice(0);
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartTotalElement.innerText = formatPrice(total);
+      cartItemsElement.innerHTML = cart
+        .map(
+          (item, index) => `
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex min-w-0 items-center gap-3">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  class="h-12 w-12 shrink-0 rounded-md object-cover"
+                />
+                <div class="min-w-0">
+                  <p class="font-medium text-white">${item.name}</p>
+                  <p class="text-[#D4AF37]">${formatPrice(item.price)}</p>
+                </div>
+              </div>
+              <button
+                onclick="removeFromCart(${index})"
+                class="text-xs text-zinc-400 hover:text-white"
+              >
+                Remove
+              </button>
+            </div>
+          `,
+        )
+        .join('');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function toggleCartModal() {
+      const modal = document.getElementById('cartModal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    function openWhatsAppOrder(message) {
+      // Replace with your WhatsApp business number, including the country code.
+      const whatsappNumber = '2348000000000';
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        return;
+      }
+
+      const summary = cart
+        .map((item) => `- ${item.name} (${formatPrice(item.price)})`)
+        .join('\n');
+      const total = formatPrice(
+        cart.reduce((sum, item) => sum + item.price, 0),
+      );
+
+      openWhatsAppOrder(`${summary}\n\nTotal: ${total}`);
+    }
+
+    // Initialize
+    renderProducts();
+  </script>
+</body>
+</html>
