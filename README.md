@@ -20,9 +20,9 @@ sign in.
 
 Product data is stored in `victorias website/content/products.json`.
 
-To add a category, create or edit a product in the CMS and type the category name in its
-**Category** field. The store automatically adds a filter for each category used by a product.
-Reuse the same spelling for products that belong in the same category.
+Create categories in the CMS **Categories** collection first. When adding or editing a product,
+choose one of those categories in its **Category** field. The store automatically adds a filter
+for each category used by a product. Reassign or remove products before deleting a category.
 
 The current Pots listings are marked **TEST** and use approximate sample prices and original
 illustrations. Replace them with actual stock, prices, and photos before taking customer orders.

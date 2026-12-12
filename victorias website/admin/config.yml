@@ -6,6 +6,15 @@ media_folder: "victorias website/uploads"
 public_folder: "uploads"
 
 collections:
+  - name: categories
+    label: Categories
+    folder: "victorias website/content/categories"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - label: Category Name
+        name: title
+        widget: string
   - name: products
     label: Products
     files:
@@ -23,8 +32,13 @@ collections:
                 widget: string
               - label: Category
                 name: category
-                widget: string
-                hint: Use an existing category or type a new one.
+                widget: relation
+                collection: categories
+                search_fields:
+                  - title
+                value_field: title
+                display_fields:
+                  - title
                 required: true
               - label: Price (Naira)
                 name: price
