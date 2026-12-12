@@ -211,6 +211,16 @@
     </div>
   </footer>
 
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    const isCmsInvite = window.location.hash.includes('invite_token=');
+
+    if (isCmsInvite && window.netlifyIdentity) {
+      window.netlifyIdentity.on('login', () => {
+        window.location.replace('/admin/');
+      });
+    }
+  </script>
   <script>
     let products = [];
 
