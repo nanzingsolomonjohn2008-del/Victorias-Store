@@ -87,5 +87,7 @@ values
   ('00000000-0000-4000-8000-000000000005', 'TEST - 3-Piece Stainless Steel Saucepan Set', 32000, 'Pots', '', '/uploads/saucepan-set-demo.svg', true),
   ('00000000-0000-4000-8000-000000000006', 'TEST - Granite-Coated Cooking Pot', 45000, 'Pots', '', '/uploads/granite-pot-demo.svg', true),
   ('00000000-0000-4000-8000-000000000007', 'TEST - Stainless Steel Casserole Set', 58000, 'Pots', '', '/uploads/casserole-set-demo.svg', true),
-  ('00000000-0000-4000-8000-000000000008', 'TEST - Aluminium Saucepan Set', 27000, 'Pots', '', '/uploads/aluminium-saucepan-demo.svg', true)
+  ('00000000-0000-4000-8000-000000000008', 'TEST - Aluminium Saucepan Set', 27000, 'Pots', '', '/uploads/aluminium-saucepan-demo.svg', true),
+  ('00000000-0000-4000-8000-000000000009', 'Stack', 1000, 'Wrappers', '', '/uploads/untitled23.jpg', true),
+  ('00000000-0000-4000-8000-000000000010', 'TWO pice', 1000, 'Wrappers', '', '/uploads/image_243c4851.jpg', true)
 on conflict (id) do nothing;
