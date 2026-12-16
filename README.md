@@ -1,32 +1,47 @@
 # Victorias-Store
 Business website
 
-## Content management
+## Supabase setup
 
-The store product list is managed with Decap CMS. To deploy the static site for free on Netlify:
+The storefront is a static site published from `victorias website` (configured in
+`netlify.toml`). Product data, admin authentication, and new product images are managed
+through Supabase.
 
-1. Import this GitHub repository as a new site in Netlify. `netlify.toml` sets the publish
-   directory to `victorias website`; no build command is required.
-2. In the Netlify site settings, enable **Identity** and set registration to invite-only.
-3. Under **Identity > Services**, enable **Git Gateway**.
-4. Invite only `nanzingsolomonjohn2008@gmail.com` and `injiwisdom765@gmail.com` through Identity.
-   The CMS also checks that the signed-in email is one of these addresses. Do not invite other
-   accounts: invite-only registration and the Identity invitation list enforce access; the
-   website-side check is an additional safeguard, not a substitute for provider access controls.
-5. Open `https://YOUR_SITE.netlify.app/admin/`, sign in, and edit products in
-   **Products > Store Products**. Publishing commits the changes to this repository and triggers
-   a new deployment.
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run
+   [`victorias website/supabase/migrations/20261216000000_initial_schema.sql`](victorias%20website/supabase/migrations/20261216000000_initial_schema.sql).
+   This creates the `products` table, public `product-images` bucket, row-level security
+   policies, and imports the current eight sample Pots listings.
+3. Replace the placeholder project URL and anon key in
+   [`victorias website/supabase-config.js`](victorias%20website/supabase-config.js) with your
+   Supabase project's **Project URL** and **anon/public key**. These values are intended to be
+   public. Never put a `service_role` key in this file or any browser code.
+4. In Supabase Authentication settings, enable email/password sign-in and disable public sign-ups.
+   Create an account for each admin in the Supabase Dashboard. Then grant the admin role to the
+   intended account from the SQL Editor, replacing the email:
 
-Git Gateway works with Netlify Identity on all plans, including Free, but Netlify now marks
-Git Gateway as deprecated and does not recommend new configurations. If it is unavailable in
-your Netlify site settings, Decap CMS needs a separate GitHub OAuth gateway before editors can
-sign in.
+   ```sql
+   update auth.users
+   set raw_app_meta_data =
+     coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   where email = 'admin@example.com';
+   ```
 
-Product data is stored in `victorias website/content/products.json`.
+   The role must be in `app_metadata`, which users cannot change themselves. Have the admin sign
+   out and back in after setting/changing the role so the refreshed JWT contains the claim.
+5. Deploy the site. Open `/admin/` to sign in and add, edit, or remove products. The storefront
+   loads products and categories directly from Supabase; category filters are generated from
+   categories in the catalog (for example `Pots` or `Wrappers`).
 
-Create categories in the CMS **Categories** collection first. When adding or editing a product,
-choose one of those categories in its **Category** field. The store automatically adds a filter
-for each category used by a product. Reassign or remove products before deleting a category.
+## Access controls
 
-The current Pots listings are marked **TEST** and use approximate sample prices and original
-illustrations. Replace them with actual stock, prices, and photos before taking customer orders.
+The products table is publicly readable, but row-level security permits inserts, edits, and deletes
+only when the authenticated JWT has `app_metadata.role = "admin"`. The product image bucket is
+publicly readable so storefront images load; uploading, replacing, and deleting objects also
+requires the admin role. Frontend checks only control the dashboard experience—the database
+policies enforce access.
+
+The original sample illustrations remain in `victorias website/uploads` and are referenced by the
+seed products. New images are uploaded to Supabase Storage. Current sample listings are marked
+**TEST** and use approximate prices; update them with actual stock, prices, and photos before
+taking customer orders.

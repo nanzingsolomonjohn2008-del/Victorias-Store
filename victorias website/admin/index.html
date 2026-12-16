@@ -4,51 +4,449 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Victorias Store CMS</title>
+    <title>Victorias Store Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #070707;
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+      }
+      .brand-font {
+        font-family: 'Cinzel', serif;
+      }
+      .gold-text {
+        color: #d4af37;
+      }
+      .admin-input {
+        width: 100%;
+        border: 1px solid #3f3f46;
+        border-radius: 0.5rem;
+        background: #090909;
+        padding: 0.7rem 0.8rem;
+        color: #fff;
+      }
+      .admin-input:focus {
+        outline: 1px solid #d4af37;
+        border-color: #d4af37;
+      }
+    </style>
   </head>
-  <body>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script>
-      const allowedAdminEmails = new Set([
-        'nanzingsolomonjohn2008@gmail.com',
-        'injiwisdom765@gmail.com',
-      ]);
+  <body class="min-h-screen antialiased">
+    <header class="border-b border-zinc-900">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+        <a href="../" class="brand-font tracking-[0.12em] gold-text">VICTORIAS STORE</a>
+        <a href="../" class="text-sm text-zinc-300 transition hover:text-[#D4AF37]">View storefront</a>
+      </div>
+    </header>
 
-      function isAllowedAdmin(user) {
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <div class="mb-6">
+        <h1 class="text-2xl font-semibold gold-text sm:text-3xl">Product dashboard</h1>
+        <p class="mt-2 text-sm text-zinc-400">Manage the live catalog and product images.</p>
+      </div>
+
+      <p id="adminStatus" role="status" aria-live="polite" class="mb-5 hidden rounded-lg border px-4 py-3 text-sm"></p>
+
+      <section id="loginPanel" class="mx-auto max-w-md rounded-2xl border border-zinc-800 bg-[#111111] p-6 sm:p-8">
+        <h2 class="text-lg font-semibold">Admin sign in</h2>
+        <form id="loginForm" class="mt-5 space-y-4">
+          <label class="block text-sm text-zinc-300">
+            Email
+            <input id="loginEmail" class="admin-input mt-2" type="email" autocomplete="username" required />
+          </label>
+          <label class="block text-sm text-zinc-300">
+            Password
+            <input id="loginPassword" class="admin-input mt-2" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="w-full rounded-lg bg-[#D4AF37] px-4 py-3 font-semibold text-black transition hover:bg-[#e0bc46]" type="submit">
+            Sign in
+          </button>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="mb-6 flex justify-end">
+          <button id="signOutButton" class="rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-200 transition hover:border-[#D4AF37] hover:text-[#D4AF37]" type="button">
+            Sign out
+          </button>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <section class="h-fit rounded-2xl border border-zinc-800 bg-[#111111] p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <h2 id="formTitle" class="text-lg font-semibold">Add product</h2>
+              <button id="cancelEditButton" class="hidden text-sm text-zinc-400 underline hover:text-white" type="button">Cancel edit</button>
+            </div>
+            <form id="productForm" class="mt-5 space-y-4">
+              <label class="block text-sm text-zinc-300">
+                Product name
+                <input id="productName" class="admin-input mt-2" name="name" maxlength="160" required />
+              </label>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block text-sm text-zinc-300">
+                  Category
+                  <input id="productCategory" class="admin-input mt-2" name="category" maxlength="80" placeholder="e.g. Pots or Wrappers" required />
+                </label>
+                <label class="block text-sm text-zinc-300">
+                  Price (NGN)
+                  <input id="productPrice" class="admin-input mt-2" name="price" type="number" min="0" step="0.01" required />
+                </label>
+              </div>
+              <label class="block text-sm text-zinc-300">
+                Description
+                <textarea id="productDescription" class="admin-input mt-2" name="description" rows="4" maxlength="2000"></textarea>
+              </label>
+              <label class="block text-sm text-zinc-300">
+                Product image <span class="text-zinc-500">(JPEG, PNG, WebP or GIF; max 5 MB)</span>
+                <input id="productImage" class="mt-2 block w-full text-sm text-zinc-400 file:mr-3 file:rounded-md file:border-0 file:bg-zinc-800 file:px-3 file:py-2 file:text-zinc-200" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+              </label>
+              <label class="flex items-center gap-3 text-sm text-zinc-300">
+                <input id="productInStock" class="h-4 w-4 accent-[#D4AF37]" name="in_stock" type="checkbox" checked />
+                In stock
+              </label>
+              <button id="saveProductButton" class="w-full rounded-lg bg-[#D4AF37] px-4 py-3 font-semibold text-black transition hover:bg-[#e0bc46]" type="submit">
+                Save product
+              </button>
+            </form>
+          </section>
+
+          <section>
+            <div class="mb-4 flex items-center justify-between">
+              <h2 class="text-lg font-semibold">Products</h2>
+              <span id="productCount" class="text-sm text-zinc-500"></span>
+            </div>
+            <div id="productList" class="space-y-3"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="../supabase-config.js"></script>
+    <script type="module">
+      import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+      const config = window.SUPABASE_CONFIG;
+      const statusElement = document.getElementById('adminStatus');
+      const loginPanel = document.getElementById('loginPanel');
+      const dashboard = document.getElementById('dashboard');
+      const productForm = document.getElementById('productForm');
+      const productList = document.getElementById('productList');
+      const imageInput = document.getElementById('productImage');
+      const allowedImageTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+      let supabase;
+      let products = [];
+      let editingId = null;
+
+      function showStatus(message, isError = false) {
+        statusElement.textContent = message;
+        statusElement.className = `mb-5 rounded-lg border px-4 py-3 text-sm ${
+          isError
+            ? 'border-red-900 bg-red-950/40 text-red-200'
+            : 'border-emerald-900 bg-emerald-950/30 text-emerald-200'
+        }`;
+      }
+
+      function hideStatus() {
+        statusElement.textContent = '';
+        statusElement.classList.add('hidden');
+      }
+
+      function configured() {
         return (
-          typeof user?.email === 'string' &&
-          allowedAdminEmails.has(user.email.toLowerCase())
+          typeof config?.url === 'string' &&
+          config.url.startsWith('https://') &&
+          !config.url.includes('YOUR_PROJECT_ID') &&
+          typeof config.anonKey === 'string' &&
+          config.anonKey.length > 20 &&
+          !config.anonKey.includes('YOUR_SUPABASE_ANON_KEY')
         );
       }
 
-      function loadCms() {
-        const cmsScript = document.createElement('script');
-        cmsScript.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
-        document.body.append(cmsScript);
+      function formatPrice(amount) {
+        return new Intl.NumberFormat('en-NG', {
+          style: 'currency',
+          currency: 'NGN',
+        }).format(Number(amount) || 0);
       }
 
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', (user) => {
-          if (user && !isAllowedAdmin(user)) {
-            window.netlifyIdentity.logout();
-            window.location.replace('/');
-            return;
-          }
+      function productImageStoragePath(imageUrl) {
+        try {
+          const url = new URL(imageUrl);
+          const marker = '/storage/v1/object/public/product-images/';
+          const markerIndex = url.pathname.indexOf(marker);
+          return markerIndex === -1
+            ? null
+            : decodeURIComponent(url.pathname.slice(markerIndex + marker.length));
+        } catch {
+          return null;
+        }
+      }
 
-          loadCms();
+      function resetForm() {
+        productForm.reset();
+        document.getElementById('productInStock').checked = true;
+        editingId = null;
+        document.getElementById('formTitle').textContent = 'Add product';
+        document.getElementById('saveProductButton').textContent = 'Save product';
+        document.getElementById('cancelEditButton').classList.add('hidden');
+      }
+
+      function beginEdit(product) {
+        editingId = product.id;
+        document.getElementById('productName').value = product.name;
+        document.getElementById('productCategory').value = product.category;
+        document.getElementById('productPrice').value = product.price;
+        document.getElementById('productDescription').value = product.description || '';
+        document.getElementById('productInStock').checked = product.in_stock;
+        imageInput.value = '';
+        document.getElementById('formTitle').textContent = 'Edit product';
+        document.getElementById('saveProductButton').textContent = 'Update product';
+        document.getElementById('cancelEditButton').classList.remove('hidden');
+        document.getElementById('productName').focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderProducts() {
+        document.getElementById('productCount').textContent =
+          `${products.length} ${products.length === 1 ? 'product' : 'products'}`;
+
+        if (products.length === 0) {
+          productList.innerHTML = '<p class="rounded-xl border border-zinc-800 p-6 text-center text-sm text-zinc-500">No products yet. Add your first product.</p>';
+          return;
+        }
+
+        productList.innerHTML = products.map((product) => `
+          <article class="flex flex-col gap-4 rounded-xl border border-zinc-800 bg-[#111111] p-4 sm:flex-row sm:items-center">
+            <img src="${escapeHtml(product.image_url)}" alt="" class="h-20 w-20 shrink-0 rounded-lg bg-black object-cover" />
+            <div class="min-w-0 flex-1">
+              <h3 class="font-medium text-white">${escapeHtml(product.name)}</h3>
+              <p class="mt-1 text-sm text-zinc-400">${escapeHtml(product.category)} · ${formatPrice(product.price)}</p>
+              <p class="mt-1 text-xs ${product.in_stock ? 'text-emerald-400' : 'text-amber-400'}">${product.in_stock ? 'In stock' : 'Out of stock'}</p>
+            </div>
+            <div class="flex shrink-0 gap-2">
+              <button class="edit-product rounded-md border border-zinc-700 px-3 py-2 text-sm hover:border-[#D4AF37] hover:text-[#D4AF37]" data-product-id="${escapeHtml(product.id)}" type="button">Edit</button>
+              <button class="delete-product rounded-md border border-red-900 px-3 py-2 text-sm text-red-300 hover:bg-red-950" data-product-id="${escapeHtml(product.id)}" type="button">Delete</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[character]);
+      }
+
+      async function loadProducts() {
+        const { data, error } = await supabase
+          .from('products')
+          .select('id, name, price, category, description, image_url, in_stock, created_at')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        products = data || [];
+        renderProducts();
+      }
+
+      function showDashboard(user) {
+        const isAdmin = user?.app_metadata?.role === 'admin';
+        loginPanel.classList.toggle('hidden', isAdmin);
+        dashboard.classList.toggle('hidden', !isAdmin);
+        if (!isAdmin) {
+          showStatus('This account is signed in but does not have the admin role. Contact the store owner.', true);
+          return;
+        }
+        hideStatus();
+        loadProducts().catch((error) => {
+          console.error('Could not load products:', error);
+          showStatus(`Could not load products: ${error.message}`, true);
         });
+      }
 
-        window.netlifyIdentity.on('login', (user) => {
-          if (!isAllowedAdmin(user)) {
-            window.netlifyIdentity.logout();
-            window.location.replace('/');
-            return;
+      async function uploadImage(file) {
+        if (!allowedImageTypes.has(file.type)) {
+          throw new Error('Choose a JPEG, PNG, WebP, or GIF image.');
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error('The image must be 5 MB or smaller.');
+        }
+
+        const extension = file.name.split('.').pop()?.toLowerCase();
+        const safeExtension = ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(extension)
+          ? extension
+          : ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' })[file.type];
+        const path = `${crypto.randomUUID()}.${safeExtension}`;
+        const { error } = await supabase.storage
+          .from('product-images')
+          .upload(path, file, { cacheControl: '3600', contentType: file.type, upsert: false });
+
+        if (error) throw error;
+        return supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideStatus();
+        const button = event.currentTarget.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = 'Signing in…';
+        try {
+          const { error } = await supabase.auth.signInWithPassword({
+            email: document.getElementById('loginEmail').value.trim(),
+            password: document.getElementById('loginPassword').value,
+          });
+          if (error) throw error;
+        } catch (error) {
+          showStatus(`Sign-in failed: ${error.message}`, true);
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Sign in';
+        }
+      });
+
+      productForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideStatus();
+        const saveButton = document.getElementById('saveProductButton');
+        saveButton.disabled = true;
+        saveButton.textContent = editingId ? 'Updating…' : 'Saving…';
+        let uploadedImageUrl = null;
+        let saveCommitted = false;
+        try {
+          const existing = editingId ? products.find((product) => product.id === editingId) : null;
+          let imageUrl = existing?.image_url;
+          const file = imageInput.files[0];
+          if (file) {
+            imageUrl = await uploadImage(file);
+            uploadedImageUrl = imageUrl;
           }
+          if (!imageUrl) throw new Error('Choose an image for this product.');
 
-          window.location.replace('/admin/');
-        });
+          const product = {
+            name: document.getElementById('productName').value.trim(),
+            category: document.getElementById('productCategory').value.trim(),
+            price: Number(document.getElementById('productPrice').value),
+            description: document.getElementById('productDescription').value.trim(),
+            image_url: imageUrl,
+            in_stock: document.getElementById('productInStock').checked,
+          };
+          if (!product.name || !product.category) {
+            throw new Error('Enter a product name and category.');
+          }
+          if (!Number.isFinite(product.price) || product.price < 0) {
+            throw new Error('Enter a valid non-negative price.');
+          }
+          if (editingId) product.id = editingId;
+
+          const { error } = await supabase.from('products').upsert(product);
+          if (error) throw error;
+          saveCommitted = true;
+          uploadedImageUrl = null;
+
+          resetForm();
+          await loadProducts();
+          showStatus(existing ? 'Product updated.' : 'Product added.');
+
+          if (existing && file) {
+            const oldPath = productImageStoragePath(existing.image_url);
+            if (oldPath) {
+              const { error: cleanupError } = await supabase.storage.from('product-images').remove([oldPath]);
+              if (cleanupError) {
+                showStatus(`Product updated, but the previous image could not be removed: ${cleanupError.message}`, true);
+              }
+            }
+          }
+        } catch (error) {
+          console.error('Could not save product:', error);
+          if (uploadedImageUrl) {
+            const uploadedPath = productImageStoragePath(uploadedImageUrl);
+            if (uploadedPath) {
+              const { error: cleanupError } = await supabase.storage.from('product-images').remove([uploadedPath]);
+              if (cleanupError) console.error('Could not remove the unused uploaded image:', cleanupError);
+            }
+          }
+          showStatus(
+            saveCommitted
+              ? `Product saved, but the dashboard could not refresh: ${error.message}`
+              : `Could not save product: ${error.message}`,
+            true,
+          );
+        } finally {
+          saveButton.disabled = false;
+          saveButton.textContent = editingId ? 'Update product' : 'Save product';
+        }
+      });
+
+      productList.addEventListener('click', async (event) => {
+        const button = event.target.closest('button[data-product-id]');
+        if (!button) return;
+        const product = products.find((item) => item.id === button.dataset.productId);
+        if (!product) return;
+
+        if (button.classList.contains('edit-product')) {
+          beginEdit(product);
+          return;
+        }
+
+        if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
+        button.disabled = true;
+        try {
+          const { error } = await supabase.from('products').delete().eq('id', product.id);
+          if (error) throw error;
+          products = products.filter((item) => item.id !== product.id);
+          renderProducts();
+          showStatus('Product deleted.');
+
+          const storagePath = productImageStoragePath(product.image_url);
+          if (storagePath) {
+            const { error: cleanupError } = await supabase.storage.from('product-images').remove([storagePath]);
+            if (cleanupError) {
+              showStatus(`Product deleted, but its image could not be removed: ${cleanupError.message}`, true);
+            }
+          }
+        } catch (error) {
+          console.error('Could not delete product:', error);
+          showStatus(`Could not delete product: ${error.message}`, true);
+          button.disabled = false;
+        }
+      });
+
+      document.getElementById('cancelEditButton').addEventListener('click', resetForm);
+      document.getElementById('signOutButton').addEventListener('click', async () => {
+        const { error } = await supabase.auth.signOut();
+        if (error) {
+          showStatus(`Could not sign out: ${error.message}`, true);
+          return;
+        }
+        dashboard.classList.add('hidden');
+        loginPanel.classList.remove('hidden');
+        hideStatus();
+      });
+
+      if (!configured()) {
+        showStatus('Add your Supabase project URL and anon key to supabase-config.js to enable the admin dashboard.', true);
       } else {
-        loadCms();
+        supabase = createClient(config.url, config.anonKey);
+        supabase.auth.onAuthStateChange((_event, session) => {
+          window.setTimeout(() => {
+            if (session?.user) showDashboard(session.user);
+            else {
+              dashboard.classList.add('hidden');
+              loginPanel.classList.remove('hidden');
+            }
+          }, 0);
+        });
       }
     </script>
   </body>
