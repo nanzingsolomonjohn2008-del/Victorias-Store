@@ -11,7 +11,7 @@ through Supabase.
 2. In the Supabase SQL Editor, run
    [`victorias website/supabase/migrations/20261216000000_initial_schema.sql`](victorias%20website/supabase/migrations/20261216000000_initial_schema.sql).
    This creates the `products` table, public `product-images` bucket, row-level security
-   policies, and imports the current eight sample Pots listings.
+   policies, and imports all ten current sample listings (eight Pots and two Wrappers).
 3. Replace the placeholder project URL and anon key in
    [`victorias website/supabase-config.js`](victorias%20website/supabase-config.js) with your
    Supabase project's **Project URL** and **anon/public key**. These values are intended to be
