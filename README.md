@@ -9,9 +9,13 @@ The store product list is managed with Decap CMS. To deploy the static site for 
    directory to `victorias website`; no build command is required.
 2. In the Netlify site settings, enable **Identity** and set registration to invite-only.
 3. Under **Identity > Services**, enable **Git Gateway**.
-4. Invite your editor account through Identity, then open `https://YOUR_SITE.netlify.app/admin/`.
-5. Sign in and edit products in **Products > Store Products**. Publishing commits the changes
-   to this repository and triggers a new deployment.
+4. Invite only `nanzingsolomonjohn2008@gmail.com` and `injiwisdom765@gmail.com` through Identity.
+   The CMS also checks that the signed-in email is one of these addresses. Do not invite other
+   accounts: invite-only registration and the Identity invitation list enforce access; the
+   website-side check is an additional safeguard, not a substitute for provider access controls.
+5. Open `https://YOUR_SITE.netlify.app/admin/`, sign in, and edit products in
+   **Products > Store Products**. Publishing commits the changes to this repository and triggers
+   a new deployment.
 
 Git Gateway works with Netlify Identity on all plans, including Free, but Netlify now marks
 Git Gateway as deprecated and does not recommend new configurations. If it is unavailable in

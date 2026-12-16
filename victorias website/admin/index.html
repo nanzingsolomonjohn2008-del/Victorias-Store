@@ -9,16 +9,47 @@
   <body>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script>
+      const allowedAdminEmails = new Set([
+        'nanzingsolomonjohn2008@gmail.com',
+        'injiwisdom765@gmail.com',
+      ]);
+
+      function isAllowedAdmin(user) {
+        return (
+          typeof user?.email === 'string' &&
+          allowedAdminEmails.has(user.email.toLowerCase())
+        );
+      }
+
+      function loadCms() {
+        const cmsScript = document.createElement('script');
+        cmsScript.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
+        document.body.append(cmsScript);
+      }
+
       if (window.netlifyIdentity) {
         window.netlifyIdentity.on('init', (user) => {
-          if (!user) {
-            window.netlifyIdentity.on('login', () => {
-              window.location.href = '/admin/';
-            });
+          if (user && !isAllowedAdmin(user)) {
+            window.netlifyIdentity.logout();
+            window.location.replace('/');
+            return;
           }
+
+          loadCms();
         });
+
+        window.netlifyIdentity.on('login', (user) => {
+          if (!isAllowedAdmin(user)) {
+            window.netlifyIdentity.logout();
+            window.location.replace('/');
+            return;
+          }
+
+          window.location.replace('/admin/');
+        });
+      } else {
+        loadCms();
       }
     </script>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   </body>
 </html>
