@@ -47,6 +47,12 @@
       "category": "Pots",
       "price": 27000,
       "image": "uploads/aluminium-saucepan-demo.svg"
+    },
+    {
+      "name": "Stack",
+      "category": "Wrappers",
+      "price": 1000,
+      "image": "uploads/untitled23.jpg"
     }
   ]
 }
