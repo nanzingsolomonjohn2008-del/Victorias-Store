@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "TEST - Stainless Steel 5-Piece Pot Set",
+      "price": 35000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/stainless-pot-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "TEST - Non-Stick 7-Piece Cookware Set",
+      "price": 48000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/nonstick-pot-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "TEST - Aluminium Cooking Pot Set",
+      "price": 22000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/aluminium-pot-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "TEST - Large Aluminium Stock Pot",
+      "price": 19000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/stock-pot-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "name": "TEST - 3-Piece Stainless Steel Saucepan Set",
+      "price": 32000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/saucepan-set-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "name": "TEST - Granite-Coated Cooking Pot",
+      "price": 45000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/granite-pot-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "name": "TEST - Stainless Steel Casserole Set",
+      "price": 58000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/casserole-set-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "name": "TEST - Aluminium Saucepan Set",
+      "price": 27000,
+      "category": "Pots",
+      "description": "",
+      "image_url": "/uploads/aluminium-saucepan-demo.svg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "name": "Stack",
+      "price": 1000,
+      "category": "Wrappers",
+      "description": "",
+      "image_url": "/uploads/untitled23.jpg",
+      "in_stock": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "name": "TWO pice",
+      "price": 1000,
+      "category": "Wrappers",
+      "description": "",
+      "image_url": "/uploads/image_243c4851.jpg",
+      "in_stock": true
+    }
+  ]
+}

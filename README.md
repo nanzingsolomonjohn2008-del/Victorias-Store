@@ -33,6 +33,13 @@ through Supabase.
    loads products and categories directly from Supabase; category filters are generated from
    categories in the catalog (for example `Pots` or `Wrappers`).
 
+### Saved catalog
+
+If Supabase is slow or unreachable, the storefront shows the products saved in
+[`victorias website/content/products.json`](victorias%20website/content/products.json) instead of an
+empty page. Products edited in `/admin/` are stored in Supabase only, so update this file too when the
+catalog changes significantly.
+
 ## Access controls
 
 The products table is publicly readable, but row-level security permits inserts, edits, and deletes
