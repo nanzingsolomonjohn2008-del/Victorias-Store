@@ -112,7 +112,7 @@
   <!-- PRODUCT GRID -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
     <div id="productGrid" class="grid grid-cols-2 gap-4 sm:gap-7 lg:grid-cols-4">
-      <!-- Products are loaded from Supabase. -->
+      <!-- Products are loaded from Supabase, or content/products.json if it is unreachable. -->
     </div>
   </main>
 
@@ -516,7 +516,42 @@
       openWhatsAppOrder(`${summary}\n\nTotal: ${total}`);
     }
 
+    function showProducts(items) {
+      products = items.map((product) => ({
+        ...product,
+        id: String(product.id),
+        category: String(product.category || '').trim(),
+        price: Number(product.price) || 0,
+        description: String(product.description || ''),
+        image_url: String(product.image_url || ''),
+        in_stock: product.in_stock !== false,
+      }));
+      setStoreStatus('');
+      renderCategories();
+      renderProducts();
+    }
+
+    async function fetchSavedProducts() {
+      const response = await fetch('content/products.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`Saved catalog returned ${response.status}`);
+      return (await response.json()).items;
+    }
+
+    // Supabase is the source of truth. If it is slow or unreachable, show the catalog
+    // saved with the site so shoppers never see an empty store.
     async function loadProducts() {
+      let liveLoaded = false;
+      let savedCatalog;
+      const showSavedProducts = () => {
+        savedCatalog ??= fetchSavedProducts().then((items) => {
+          if (!liveLoaded) showProducts(items);
+        });
+        return savedCatalog;
+      };
+      const slowTimer = setTimeout(() => {
+        showSavedProducts().catch((error) => console.error(error));
+      }, 2500);
+
       try {
         const config = window.SUPABASE_CONFIG;
         if (
@@ -539,23 +574,18 @@
 
         if (error) throw error;
 
-        products = (data || []).map((product) => ({
-          ...product,
-          id: String(product.id),
-          category: String(product.category || '').trim(),
-          price: Number(product.price) || 0,
-          description: String(product.description || ''),
-          image_url: String(product.image_url || ''),
-          in_stock: product.in_stock !== false,
-        }));
-        setStoreStatus('');
-        renderCategories();
-        renderProducts();
+        liveLoaded = true;
+        showProducts(data || []);
       } catch (error) {
         console.error('Could not load products from Supabase:', error);
-        setStoreStatus(`Products could not be loaded: ${error.message}`);
-        document.getElementById('categoryBar').replaceChildren();
-        document.getElementById('productGrid').replaceChildren();
+        try {
+          await showSavedProducts();
+        } catch (savedError) {
+          console.error('Could not load the saved catalog:', savedError);
+          setStoreStatus('Products could not be loaded. Please refresh the page to try again.');
+        }
+      } finally {
+        clearTimeout(slowTimer);
       }
     }
 
